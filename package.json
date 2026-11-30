@@ -63,7 +63,7 @@
     "pretty-ms": "^10.0.0",
     "sourcebin_js": "^0.0.3-ignore",
     "string-progressbar": "^1.0.4",
-    "table": "^6.10.1"
+    "table": "^6.10.2"
   },
   "devDependencies": {
     "@semantic-release/changelog": "^7.0.0",
