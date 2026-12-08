@@ -54,7 +54,7 @@
     "discord.js": "^14.28.1",
     "enhanced-ms": "^5.0.0",
     "lavalink-client": "^2.11.2",
-    "lru-cache": "^11.5.3",
+    "lru-cache": "^11.5.4",
     "module-alias": "^2.3.5",
     "mongoose": "^9.13.2",
     "openai": "^6.49.0",
