@@ -52,7 +52,7 @@
       "version": "1.0.0",
       "dependencies": {
         "@hono/node-server": "^2.1.11",
-        "hono": "^4.13.24",
+        "hono": "^4.13.26",
         "mongodb": "^7.10.0",
         "zod": "^4.6.7",
       },
