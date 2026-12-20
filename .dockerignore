@@ -9,7 +9,7 @@ eslint.config.mjs
 jsconfig.json
 astro/
 .devcontainer/
-.husky/
+.githooks/
 .prettierrc.json
 CHANGELOG.md
 LICENSE

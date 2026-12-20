@@ -155,7 +155,7 @@ No semicolons, single quotes, 2-space indent, trailing commas (ES5), arrow paren
 - Use `bun run build` (runs `bun check`) for production validation.
 - API workspace scripts: `bun api:dev`, `bun api:check`, `bun api:deploy`.
 - Use `bun check:all` to lint/typecheck bot + API + CLI workspaces.
-- Pre-commit hook (`husky`) runs `bun check:all && bun f:check` — ensure these pass before committing.
+- Pre-commit hook (`.githooks`) runs `bun check:all && bun f:check` — ensure these pass before committing.
 
 ---
 

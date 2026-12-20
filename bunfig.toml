@@ -1,0 +1,29 @@
+[fmt]
+printWidth = 80
+tabWidth = 2
+useTabs = false
+semi = false
+singleQuote = true
+jsxSingleQuote = true
+quoteProps = "as-needed"
+trailingComma = "all"
+bracketSpacing = true
+arrowParens = "avoid"
+proseWrap = "preserve"
+endOfLine = "lf"
+ignorePatterns = [
+  "api/",
+  "node_modules/",
+  "dist/",
+  "*.lock",
+  "logs/",
+  "*.log",
+  ".git/",
+  ".vscode/",
+  ".idea/",
+  "*.png",
+  "*.svg",
+  "types/**",
+  "CHANGELOG.md",
+  "tests/**",
+]
