@@ -4,7 +4,7 @@
 
 language: minimal
 os: linux
-dist: jammy
+dist: noble
 
 # Cache Bun's dependency store
 cache:
