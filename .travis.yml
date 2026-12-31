@@ -17,7 +17,7 @@ env:
     - DOPPLER_PROJECT=amina
     - DOPPLER_CONFIG=stg
     - BUN_INSTALL="$HOME/.bun"
-    - PATH="$HOME/.bun/bin:$PATH"
+    - PATH="$HOME/.local/bin:$HOME/.bun/bin:$PATH"
 
 stages:
   - name: smoke-tests
@@ -31,10 +31,8 @@ jobs:
     - stage: smoke-tests
       name: 'Bot Validation & Native Runtime Smoke'
       before_install:
-        # Install Doppler CLI for secrets
-        - curl -sLf --retry 3 --tlsv1.2 --proto "=https" 'https://packages.doppler.com/public/cli/gpg.DE2A7741A397C129.key' | sudo gpg --dearmor -o /usr/share/keyrings/doppler-archive-keyring.gpg
-        - echo "deb [signed-by=/usr/share/keyrings/doppler-archive-keyring.gpg] https://packages.doppler.com/public/cli/deb/debian any-version main" | sudo tee /etc/apt/sources.list.d/doppler-cli.list
-        - sudo apt-get update && sudo apt-get install -y doppler
+        # Install the signed standalone Doppler binary without changing APT sources
+        - mkdir -p "$HOME/.local/bin" && curl -sLf --retry 3 --tlsv1.2 --proto "=https" https://cli.doppler.com/install.sh -o /tmp/doppler-install.sh && sh /tmp/doppler-install.sh --no-package-manager --install-path "$HOME/.local/bin" && rm /tmp/doppler-install.sh
         # Install Bun
         - curl -fsSL https://bun.sh/install | bash
       install:
@@ -106,10 +104,8 @@ jobs:
         - docker
       install: skip # Docker stage builds inside the container — no Bun install needed
       before_install:
-        # Install Doppler CLI for secrets
-        - curl -sLf --retry 3 --tlsv1.2 --proto "=https" 'https://packages.doppler.com/public/cli/gpg.DE2A7741A397C129.key' | sudo gpg --dearmor -o /usr/share/keyrings/doppler-archive-keyring.gpg
-        - echo "deb [signed-by=/usr/share/keyrings/doppler-archive-keyring.gpg] https://packages.doppler.com/public/cli/deb/debian any-version main" | sudo tee /etc/apt/sources.list.d/doppler-cli.list
-        - sudo apt-get update && sudo apt-get install -y doppler
+        # Install the signed standalone Doppler binary without changing APT sources
+        - mkdir -p "$HOME/.local/bin" && curl -sLf --retry 3 --tlsv1.2 --proto "=https" https://cli.doppler.com/install.sh -o /tmp/doppler-install.sh && sh /tmp/doppler-install.sh --no-package-manager --install-path "$HOME/.local/bin" && rm /tmp/doppler-install.sh
       script:
         # Load secrets from Doppler (or fall back to minimal test env)
         - |
