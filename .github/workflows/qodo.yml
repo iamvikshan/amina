@@ -17,7 +17,7 @@ jobs:
       contents: read
     steps:
       - name: PR Agent action step
-        uses: The-PR-Agent/pr-agent@v0.51.0
+        uses: The-PR-Agent/pr-agent@e34269a5faca6de7c5ef29b0a8eee417ee3019d0 # v0.51.0
         env:
           GITHUB_TOKEN: ${{ secrets.GH_TOKEN }}
           GOOGLE_AI_STUDIO.GEMINI_API_KEY: ${{ secrets.GEMINI }}

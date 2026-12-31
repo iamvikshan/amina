@@ -1,7 +1,7 @@
 services:
   # Amina Discord Bot
   amina:
-    image: vikshan/amina:latest
+    image: vikshan/amina:latest@sha256:0c830e939b4f2d8a245d12fd3c0ddd47c23fd5b886aba77c6425760763e7bf48
     container_name: amina
     restart: unless-stopped
     command: ['run', 'src/index.ts']
@@ -26,7 +26,7 @@ services:
 
   # Lavalink Music Server
   lavalink:
-    image: ghcr.io/lavalink-devs/lavalink:latest
+    image: ghcr.io/lavalink-devs/lavalink:latest@sha256:8fa81eeb4d7599536a4dfc2a4f1faab1b963280f63ae8c96805bc48672a85a8d
     container_name: lavalink
     restart: unless-stopped
     env_file:
@@ -64,7 +64,7 @@ services:
 
   # Cloudflare Tunnel - Secure access without exposing public IP
   cloudflared:
-    image: cloudflare/cloudflared:latest
+    image: cloudflare/cloudflared:latest@sha256:1984c699f48667554b8249e4f4953bf3d217ec20a9f6974a3770fb79712087e4
     container_name: cloudflared
     restart: unless-stopped
     command: tunnel run
@@ -85,7 +85,7 @@ services:
 
   # Watchtower - Automatic container updates
   watchtower:
-    image: nickfedor/watchtower:latest
+    image: nickfedor/watchtower:latest@sha256:76381e88c66cfd3b79ea0878b4728f47400273d07d001a0eba39d74c126fa4d0
     container_name: watchtower
     restart: unless-stopped
     volumes:

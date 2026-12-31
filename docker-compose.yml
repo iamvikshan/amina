@@ -28,7 +28,7 @@ services:
       start_period: 40s
 
   lavalink:
-    image: ghcr.io/lavalink-devs/lavalink:latest
+    image: ghcr.io/lavalink-devs/lavalink:latest@sha256:8fa81eeb4d7599536a4dfc2a4f1faab1b963280f63ae8c96805bc48672a85a8d
     container_name: lavalink
     restart: 'no'
     env_file:
