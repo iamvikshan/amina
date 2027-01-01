@@ -1,7 +1,7 @@
 # ============================================
 # Stage 1: Dependencies (alpine -- package manager for install)
 # ============================================
-FROM oven/bun:alpine AS deps
+FROM oven/bun:alpine@sha256:7e147893b5d516a55e86dddb9e2613c9ff255533f43d88ae870f5fc86e897645 AS deps
 
 WORKDIR /app
 
@@ -16,7 +16,7 @@ RUN mkdir -p /app/logs && chown 65532:65532 /app/logs
 # ============================================
 # Stage 2: Development (alpine -- shell for dev tooling)
 # ============================================
-FROM oven/bun:alpine AS dev
+FROM oven/bun:alpine@sha256:7e147893b5d516a55e86dddb9e2613c9ff255533f43d88ae870f5fc86e897645 AS dev
 
 WORKDIR /app
 
@@ -33,7 +33,7 @@ CMD ["bun", "--watch", "src/index.ts"]
 # ============================================
 # Stage 3: Production (distroless -- minimal attack surface)
 # ============================================
-FROM oven/bun:distroless AS production
+FROM oven/bun:distroless@sha256:68cb4fac8a13b70a8f4921ef471fef7978959debf5b7381210665a873b354df2 AS production
 
 WORKDIR /app
 

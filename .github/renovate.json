@@ -1,5 +1,11 @@
 {
-  "extends": [
-    "github>iamvikshan/.github//renovate/base"
+  "extends": ["github>iamvikshan/.github//renovate/base"],
+  "packageRules": [
+    {
+      "description": "keep docker-compose.prod.yml unpinned so watchtower can auto-update :latest images",
+      "matchManagers": ["docker-compose"],
+      "matchFileNames": ["docker-compose.prod.yml"],
+      "pinDigests": false
+    }
   ]
 }
